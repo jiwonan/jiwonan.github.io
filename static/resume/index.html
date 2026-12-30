@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>안지원 · 백엔드 개발자 이력서</title>
+  <link rel="stylesheet" href="./resume.css">
+</head>
+<body>
+<!-- 경력기술서와 PDF를 함께 공개할 때 내비게이션을 복원합니다.
+<nav aria-label="지원 서류">
+  <a href="../resume/" aria-current="page">이력서</a>
+  <a href="../career/">경력기술서</a>
+  <a class="pdf" download="안지원_이력서.pdf" href="./resume.pdf">PDF 다운로드</a>
+</nav>
+-->
+<main>
+  <header>
+    <h1>안지원</h1>
+    <p class="role">백엔드 개발자</p>
+    <address>
+      <a href="tel:+821076639705">010-7663-9705</a>
+      <a href="mailto:jwan0131@gmail.com">jwan0131@gmail.com</a>
+      <a href="https://github.com/jiwonan">GitHub</a>
+      <a href="https://www.linkedin.com/in/jiwonan1">LinkedIn</a>
+    </address>
+  </header>
+
+  <p class="intro">배달과 패션 플랫폼에서 일해 온 5년 차 웹 백엔드 개발자입니다. 사용자가 왜 검색어를 다시 입력하는지, 담당자가 왜 정산 때마다 엑셀을 고쳐야 하는지 살펴봤습니다. 사용자 행동 데이터와 현업의 업무 과정에서 개선할 지점을 찾아 직접 제안하고, 개발부터 효과 검증까지 맡았습니다.</p>
+
+  <h2>경력 <small>총 6년 1개월</small></h2>
+  <article>
+    <div class="company">
+      <h3>주식회사 바인드</h3>
+      <span class="position">Product Engineer · 정규직</span>
+      <span class="period">2024.07 – 재직 중 (2년 6개월)</span>
+    </div>
+
+    <section class="project">
+      <div class="row"><h4>사용자 검색 의도 분석 및 검색어 추천 MVP 개발</h4><span class="period">2026.08 – 2026.09</span></div>
+      <ul>
+        <li>구체적인 검색어는 상품 클릭률이 높고 재검색률이 낮았지만, 인기 검색어 100개 중 복합 검색어가 차지하는 검색량은 1.23%에 그쳤습니다. 자동완성에 구체적인 검색어를 추천하자고 PO에게 제안하고 PRD를 작성했습니다.</li>
+        <li>클릭률만 보면 검색량이 적거나 결과가 자주 비는 검색어가 상위에 오를 수 있었습니다. Athena와 Python으로 검색 로그를 집계하고 <strong>검색량, 검색 결과 존재율, 상품 클릭률</strong>을 조합해 추천 후보를 선정했습니다.</li>
+        <li>갱신 중 불완전한 데이터가 노출되지 않도록 새 OpenSearch 인덱스의 문서 수와 표본을 검증한 뒤 조회 대상을 전환했습니다. 추천 쿼리만 실패하면 기존 자동완성 결과를 그대로 반환했습니다.</li>
+        <li>조회 API와 앱·웹 화면을 개발하고 추천 노출과 선택을 구분해 기록했습니다.</li>
+        <li><strong>16,506명 대상 A/B 테스트</strong>에서 재검색률은 <strong>24.70% → 22.53%</strong>로 낮아졌고, 재검색 없이 상품에 도달한 비율은 <strong>45.95% → 48.90%</strong>로 높아졌습니다.</li>
+        <li>상품 클릭률(CTR) 상승은 통계적으로 유의하지 않았지만, 재검색이 줄고 상품 도달률이 높아진 점을 근거로 PO와 전면 적용을 결정했습니다.</li>
+      </ul>
+    </section>
+
+    <section class="project">
+      <div class="row"><h4>AI 기반 MD 기획전 제작 및 협업 자동화</h4><span class="period">2026.11 – 2026.12</span></div>
+      <ul>
+        <li>기획전 한 건에 수작업으로 약 30분, 로컬 AI를 사용해도 약 15분이 걸렸습니다. 어드민에서 기획안을 생성하고 디자인·마케팅팀에 협업을 요청해 결과물을 반영하는 과정을 자동화했습니다.</li>
+        <li>AI가 기획서에 지정된 상품과 탭까지 바꾸는 문제가 있어 고정 구성과 포맷은 코드로 보장했습니다. AI는 콘셉트와 전시 순서를 제안하고 할인 조건과 비용 분담률은 MD가 결정하도록 했습니다.</li>
+        <li>오래 걸리는 생성 작업은 Controller가 상태를 관리하고 Worker가 실행하도록 분리했습니다. 같은 요청이 중복 처리되지 않도록 하고, 프로세스가 비정상 종료돼도 작업 상태를 복구할 수 있게 했습니다.</li>
+        <li>취소 요청 직후에도 작업이 실행 중일 수 있어 <strong>Worker 종료를 확인한 뒤에만</strong> 다음 작업을 배정했습니다. 취소와 새 요청이 겹쳐도 동시 실행 한도 3건을 넘지 않도록 했습니다.</li>
+        <li>플러그인과 실행 환경을 독립적으로 배포하면서 의존성이 맞지 않는 문제가 발생했습니다. 실행 전 호환성을 검사하고 불일치하면 검증된 이전 버전으로 전환하도록 했습니다.</li>
+        <li>신규 기획전의 <strong>51.3%</strong>, MD 단독·연합 기획전의 <strong>76.9%</strong>에 AI 생성안을 사용했습니다. 요청부터 생성 완료까지 <strong>평균 63초</strong>가 걸렸으며, MD의 검토·수정 시간은 제외했습니다.</li>
+      </ul>
+    </section>
+
+    <section class="project continuation">
+      <p class="running" aria-hidden="true">주식회사 바인드 · Product Engineer <span>경력 계속</span></p>
+      <div class="row"><h4>정산 시스템화 및 자동화</h4><span class="period">2026.02 – 2026.06</span></div>
+      <ul>
+        <li>담당자 한 명이 개인 PC의 스크립트와 엑셀로 월 2회 약 300개 셀러를 정산했습니다. 수기로 바꾼 금액의 산출 근거를 추적하기 어려워 정산 시스템 구축을 제안하고 <strong>3주 만에 첫 버전을 출시</strong>했습니다.</li>
+        <li>주문 상태별로 정산 기준일을 정하고 셀러별로 트랜잭션을 분리했습니다. 한 셀러의 정산이 실패해도 나머지 셀러의 정산은 계속 진행할 수 있도록 했습니다.</li>
+        <li>장애로 같은 회차를 다시 실행할 때는 이미 처리한 주문을 건너뛰고, 정책 변경으로 재계산할 때는 기존 내역에 삭제 표시를 남긴 뒤 새 기준으로 산출했습니다.</li>
+        <li>정산이 끝난 뒤 구매확정이 취소되거나 추가 비용이 발생하면 원본을 보존하고 조정 금액과 사유를 별도로 기록해 이후 회차에 반영했습니다.</li>
+        <li>셀러별 합계가 같아도 주문 간 오차가 상쇄될 수 있어 기존 이력을 DB로 이관하고 <strong>주문 단위로 금액을 대조</strong>했습니다. 정산 대상의 누락·중복을 검사하고 금액이 맞지 않는 정산서는 발행을 차단했습니다.</li>
+        <li>금액 산출부터 보고서 생성까지 자동화 테스트를 구축했습니다. Celery 배치로 보고서 생성과 발행을 자동화해 <strong>회차마다 1~2일 걸리던 수작업을 없앴습니다.</strong></li>
+      </ul>
+    </section>
+  </article>
+
+  <article>
+    <div class="company">
+      <h3>주식회사 두잇 <small>Doeat</small></h3>
+      <span class="position">백엔드 개발자 · 정규직</span>
+      <span class="period">2022.09 – 2024.04 (1년 8개월)</span>
+    </div>
+    <section class="project">
+      <div class="row"><h4>라이더 정산 로직 최적화</h4><span class="period">2024.03</span></div>
+      <ul>
+        <li>하루 평균 150~200건을 처리하는 정산 API에서 중복 실행 시 DB 행 잠금이 발생했습니다. 트랜잭션 범위를 나누고 정산 과정에서 반복하던 DB 조회를 줄였습니다.</li>
+        <li>필요한 데이터를 한 번에 조회해 메모리의 Map에서 참조하고, Coroutine으로 병렬 처리해 정산 API 실행 시간을 <strong>15분에서 10초로 단축</strong>했습니다.</li>
+      </ul>
+    </section>
+    <section class="project">
+      <div class="row"><h4>라이더 프로모션 자동화</h4><span class="period">2024.01</span></div>
+      <ul>
+        <li>매주 새 프로모션을 개발하는 일을 줄이려고 1년간의 운영 이력을 분석했습니다. 공통 규칙과 매번 달라지는 기간·횟수·시간대 조건을 구분하고 운영자가 조건을 직접 조합할 수 있도록 설계했습니다.</li>
+        <li>운영 어드민에서 설정한 조건을 라이더 운행과 정산에 반영해 <strong>발송 5분 전에도</strong> 개발 요청 없이 프로모션을 설정할 수 있게 했습니다.</li>
+      </ul>
+    </section>
+    <section class="project">
+      <div class="row"><h4>운영 어드민 계정 분리</h4><span class="period">2024.02</span></div>
+      <ul>
+        <li>공용 계정을 개인 계정으로 전환하고 회원가입·로그인 API를 개발했습니다. Annotation과 Interceptor로 접근 권한을 확인하고 액세스 토큰의 유효 기간을 하루로 설정했습니다.</li>
+        <li>미사용 계정을 개별적으로 관리할 수 있도록 하고 주요 API에 로그를 추가해 운영 작업 이력을 추적했습니다.</li>
+      </ul>
+    </section>
+    <section class="project">
+      <div class="row"><h4>라이더 운영 자동화</h4><span class="period">2022.12 – 2023.01</span></div>
+      <ul>
+        <li>매일 40~50명의 운행 시작과 종료를 예약 처리했습니다. 종료 시점에 신규 배차를 중단하고 기존 배차를 모두 마친 뒤 운행을 종료하도록 했습니다.</li>
+        <li>배차 후 앱에 접속하지 않은 라이더를 감지해 운영자에게 Slack으로 알렸습니다.</li>
+        <li>배달대행 4사와 B2B 연동을 개발했습니다.</li>
+      </ul>
+    </section>
+  </article>
+
+  <article class="earlier">
+    <div class="company">
+      <h3>주식회사 레티널 <small>Letinar</small></h3>
+      <span class="position">소프트웨어 개발자 · 정규직</span>
+      <span class="period">2020.10 – 2022.09 (2년)</span>
+    </div>
+    <section class="project">
+      <div class="row"><h4>사내 유류비 지원 페이지 개발</h4><span class="period">2021.09 – 2021.10</span></div>
+      <ul>
+        <li>.NET과 Python으로 개발한 사내 유류비 지원 프로그램을 웹 서비스로 전환했습니다.</li>
+        <li>Node.js, Express, TypeScript로 GraphQL API를 개발하고 Next.js로 화면을 구현했습니다.</li>
+      </ul>
+    </section>
+    <section class="project">
+      <div class="row"><h4>AR 게임 콘텐츠 개발</h4><span class="period">2022.03 – 2022.06</span></div>
+      <ul>
+        <li>AR 글래스 전시용 게임을 기획하고 Unity와 C#으로 개발했습니다.</li>
+        <li>플레이어 이동과 공격, 컨트롤러 연동, 충돌 처리를 구현하고 프레임 성능을 최적화했습니다.</li>
+      </ul>
+    </section>
+  </article>
+
+  <section class="skills" aria-labelledby="skills">
+    <h2 id="skills">스킬</h2>
+    <dl lang="en">
+      <div><dt>Backend</dt><dd>Python, Django, Kotlin, Spring Boot</dd></div>
+      <div><dt>Database &amp; Search</dt><dd>MySQL, OpenSearch</dd></div>
+      <div><dt>Infrastructure &amp; Data</dt><dd>AWS, Athena, Celery</dd></div>
+      <div><dt>Frontend</dt><dd>TypeScript, React</dd></div>
+    </dl>
+  </section>
+
+  <section class="extra">
+    <h2>AI 활용 경험</h2>
+    <ul>
+      <li>데이터 분석과 가설 수립부터 PRD 작성, 프론트엔드 개발, QA까지 AI를 활용하고 단계별 결과를 검증했습니다.</li>
+      <li>티켓 관리와 설계, 개발, 문서화에 쓰는 AI 가이드와 역할별 지침을 한곳에서 관리하고 팀의 개발·리뷰 기준을 개선했습니다.</li>
+    </ul>
+  </section>
+  <section class="extra">
+    <h2>학력</h2>
+    <div class="row"><p><b>한국방송통신대학교</b> 컴퓨터과학과</p><span class="period">2021.03 – 휴학</span></div>
+    <div class="row"><p><b>미림여자정보과학고등학교</b> 뉴미디어 소프트웨어과</p><span class="period">2018.03 – 2021.01 졸업</span></div>
+  </section>
+  <section class="extra">
+    <h2>자격 및 수상</h2>
+    <div class="row"><p><b>정보처리기능사</b></p><span class="period">2020.07</span></div>
+    <div class="row"><p><b>게임 기능경기대회 장려상</b> 3일간 주어진 리소스로 게임을 개발했습니다.</p><span class="period">2020.06</span></div>
+    <div class="row"><p><b>OCJA</b> Oracle Java 프로그래밍 자격증</p><span class="period">2020.01</span></div>
+  </section>
+  <section class="extra">
+    <h2>글로벌 인턴십</h2>
+    <div class="row"><b>일본 SOFTOPIA JAPAN</b><span class="period">2020.02</span></div>
+    <p>한 달간 여행 서비스를 기획하고 프로토타입을 개발해 발표했습니다.</p>
+    <div class="row"><b>태국 국제화 교육지원 사업 씨앗단</b><span class="period">2019.02</span></div>
+    <p>태국 민부리 직업 고등학교 학생들과 웹 페이지를 공동 개발했습니다.</p>
+  </section>
+</main>
+</body>
+</html>

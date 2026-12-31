@@ -20,7 +20,8 @@ address, .row, .company, .running { display: flex; align-items: center; }
 header { text-align: center; padding: 2.7em 0 1.5em; }
 h1, h2, h3, h4, b, dt { color: var(--ink); line-height: 1.36; letter-spacing: -.032em; font-weight: 700; }
 h1 { font-size: 2.45em; letter-spacing: .035em; }
-.role { font-size: 1.16em; font-weight: 500; margin: .14em 0 .46em; }
+.identity { display: flex; align-items: center; justify-content: center; gap: 1em; margin-bottom: .6em; }
+.role { color: var(--sub); font-size: 1.12em; line-height: 1.3; font-weight: 500; letter-spacing: .01em; padding-left: .9em; border-left: 1px solid var(--line); }
 address { flex-wrap: wrap; justify-content: center; gap: .16em 1.35em; font-style: normal; font-size: .95em; }
 .intro { border-block: 2px solid var(--accent); padding-block: 1.35em; text-align: left; text-wrap: pretty; }
 .intro + h2 { margin-top: 0; border-top: 0; display: flex; align-items: center; gap: .5em; }
@@ -52,7 +53,9 @@ strong { font-weight: 700; color: var(--accent); }
 @media screen and (max-width: 720px) {
   body { font-size: 15px; }
   header { padding: 2em 0 1.3em; }
-  address { display: grid; grid-template-columns: auto auto; gap: .28em 1em; font-size: .93em; }
+  .identity { gap: .8em; }
+  .role { font-size: 1em; padding-left: .8em; }
+  address { gap: .25em .9em; font-size: clamp(12px, 3.55vw, 14px); }
   h1 { font-size: 2.12em; }
   .row, .company { display: block; }
   .position, .period { display: block; margin-top: .16em; }
@@ -74,7 +77,7 @@ strong { font-weight: 700; color: var(--accent); }
   main { width: auto; padding: 0; }
   header { padding: 0 0 .8em; }
   h1 { font-size: 2em; }
-  .role { margin: 0 0 .2em; font-size: 1.08em; }
+  .role { font-size: 1.08em; }
   .intro { padding-block: .76em; }
   h2 { margin: .9em 0 .45em; padding-top: .4em; font-size: 1.2em; }
   h3 { font-size: 1.28em; }
